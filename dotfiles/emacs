@@ -7,7 +7,7 @@
 
 ;; To convert a buffer to UTF-8:
 ;; C-x RET f utf-8 RET
-;; Then:
+;; then:
 ;; C-x C-s
 ;;
 ;; C-x C-+ Enlarge font
@@ -15,14 +15,13 @@
 ;;
 ;; Reloading this file:
 ;; M-x load-file
-;; and hit return twice.
+;; and hit return twice or type `.emacs'
 ;;
 ;; Inserting one TAB: C-q TAB
 ;;
 ;; Input method: C-u C-\ <input method name>
 ;; e.g. C-u C-\ korean-hangul
 ;;      C-u C-\ french-prefix
-;;      C-u C-\ swedish-postfix
 ;;
 ;; Resuming spell checking: C-u M-$
 ;;
@@ -32,14 +31,28 @@
 ;; To toggle between case-sensitive and case-insensitive search, use
 ;; M-x toggle-case-fold-search
 ;;
-;; To rename all occurrences of the identifier at the focus point
-;; M-x merlin-iedit-occurrences
-;;
-;; Key translations Starting With C-x:
+;; Key translations:
 ;; C-x 8 ?       ¿
 ;; C-x 8 !       ¡
 ;; C-x 8 <       «
 ;; C-x 8 >       »
+
+;; -------------------------------------------------------------------
+;; Auto fill wrap
+;;
+(setq-default fill-column 80)
+
+;; -------------------------------------------------------------------
+;; Text and LaTeX/TeX modes
+
+;; Plain text files
+(add-hook 'text-mode-hook #'turn-on-auto-fill)
+
+;; Built-in LaTeX mode
+(add-hook 'latex-mode-hook #'turn-on-auto-fill)
+
+;; Built-in plain TeX mode
+(add-hook 'tex-mode-hook #'turn-on-auto-fill)
 
 ;; -------------------------------------------------------------------
 ;; Package management
