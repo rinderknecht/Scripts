@@ -5,6 +5,9 @@
 ;; -------------------------------------------------------------------
 ;; Useful Tips
 
+;; Elisp evaluation:
+;; Esc + ":"
+;;
 ;; To convert a buffer to UTF-8:
 ;; C-x RET f utf-8 RET
 ;; then:
@@ -36,6 +39,14 @@
 ;; C-x 8 !       ¡
 ;; C-x 8 <       «
 ;; C-x 8 >       »
+
+;; -------------------------------------------------------------------
+;; Bash configurations should use sh-mode by default
+
+(add-to-list 'auto-mode-alist '("\\.bashrc\\'" . sh-mode))
+(add-to-list 'auto-mode-alist '("\\.bash_profile\\'" . sh-mode))
+(add-to-list 'auto-mode-alist '("\\.bash_aliases\\'" . sh-mode))
+(add-to-list 'auto-mode-alist '("\\.profile\\'" . sh-mode))
 
 ;; -------------------------------------------------------------------
 ;; Auto fill wrap

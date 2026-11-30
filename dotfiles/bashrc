@@ -73,6 +73,13 @@
 # fi
 
 #=====================================================================
+# Seagate backup drive
+
+alias backup-mount='udisksctl mount -b /dev/disk/by-uuid/93cfa7ce-e602-45d4-b864-6eb7d58ea9fe'
+
+alias backup-unmount='udisksctl unmount -b /dev/disk/by-uuid/93cfa7ce-e602-45d4-b864-6eb7d58ea9fe'
+
+#=====================================================================
 # General settings
 
 # So nothing runs in non-interactive mode
