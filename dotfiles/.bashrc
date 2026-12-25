@@ -183,10 +183,7 @@ alias ls='\ls --color=auto'
 
 alias xquery='java -cp $SAXON net.sf.saxon.Query'
 alias xslt='java -jar $SAXON'
-alias discord='discord > /dev/null 2>&1'
 alias my_ip='curl https://ipinfo.io/ip'
-
-alias runtest='timeout 2 dune runtest'
 
 #=====================================================================
 # Applications

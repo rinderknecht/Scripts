@@ -3,8 +3,8 @@
 #set -x
 
 HOME=/home/rinderkn
-MAIN="Research bin git tools Official Pictures Turnstiles Private Desktop bib misc .thunderbird .opam"
-CONF=".bash_history .bash_logout .bash_profile .bashrc .emacs .emacs_modes .gitconfig .profile .XCompose .config .ssh"
+
+. /home/rinderkn/git/Scripts/backup-items.sh
 
 # Build one -m argument for each source.
 set --
