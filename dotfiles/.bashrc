@@ -185,6 +185,13 @@ alias xquery='java -cp $SAXON net.sf.saxon.Query'
 alias xslt='java -jar $SAXON'
 alias my_ip='curl https://ipinfo.io/ip'
 
+# Snapshots (screen, window)
+# See PNG in ~/Pictures/Screenshots/
+#
+ss () {
+  gdbus call --session --dest org.freedesktop.portal.Desktop --object-path /org/freedesktop/portal/desktop --method org.freedesktop.portal.Screenshot.Screenshot "" '{"interactive": <true>}' > /dev/null
+}
+
 #=====================================================================
 # Applications
 
