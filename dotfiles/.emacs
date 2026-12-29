@@ -106,7 +106,7 @@
  '(column-number-mode t)
  '(custom-enabled-themes '(wheatgrass))
  '(package-selected-packages
-   '(lsp-mode boogie-friends rust-mode envrc kotlin-mode iedit json-mode exec-path-from-shell deferred use-package))
+   '(lsp-mode boogie-friends rust-mode iedit json-mode exec-path-from-shell deferred use-package))
  '(safe-local-variable-values '((ispell-dictionary . "british")))
  '(save-place-mode t nil (saveplace))
  '(tool-bar-mode nil)
@@ -319,32 +319,35 @@
 ;; or
 ;; (setq merlin-locate-preference 'mli) ; prefer interface
 
-;; Import PATH and OPAM/Nix environment variables when launched from GUI
+
+;; -------------------------------------------------------------------
+;; Merlin
+;;
+;; C-c C-l : go to definition
+;; C-c &   : return to previous location
+;; C-c C-t : show type of enclosed expression
+;; C-c C-d : show documentation
+;;
+;; To control go-to-definition:
+;; (setq merlin-locate-preference 'ml)  ; prefer implementation
+;; or
+;; (setq merlin-locate-preference 'mli) ; prefer interface
+
+;; Import PATH and OPAM environment variables when launched from GUI
 (when (fboundp 'exec-path-from-shell-initialize)
-  (exec-path-from-shell-copy-envs '("PATH" "MANPATH" "MERLIN_PATH" "OPAMROOT" "OPAMSWITCH"))
+  (exec-path-from-shell-copy-envs '("PATH" "MANPATH" "OPAMROOT" "OPAMSWITCH"))
   (exec-path-from-shell-initialize))
 
-;; Merlin: support either a Nix-provided Merlin or the active OPAM switch.
-(let ((merlin-path (getenv "MERLIN_PATH")))
-  (cond
-   ;; Nix shell / Nix-provided Merlin.
-   ((and merlin-path
-         (file-directory-p
-          (expand-file-name "share/emacs/site-lisp" merlin-path)))
-    (add-to-list 'load-path
-                 (expand-file-name "share/emacs/site-lisp" merlin-path)))
-
-   ;; Ordinary OPAM installation: use the currently active switch.
-   ((let ((opam-share
-           (ignore-errors
-             (car (process-lines "opam" "var" "share")))))
-      (and opam-share
-           (file-directory-p
-            (expand-file-name "emacs/site-lisp" opam-share))))
-    (add-to-list 'load-path
-                 (expand-file-name
-                  "emacs/site-lisp"
-                  (car (process-lines "opam" "var" "share")))))))
+;; Find merlin.el in the active OPAM switch, or fall back to any switch under ~/.opam
+(let* ((opam-share (ignore-errors (car (process-lines "opam" "var" "share"))))
+       (opam-dir (when opam-share
+                   (expand-file-name "emacs/site-lisp" opam-share)))
+       (candidates (append
+                    (when opam-dir (list (expand-file-name "merlin.el" opam-dir)))
+                    (file-expand-wildcards "~/.opam/*/share/emacs/site-lisp/merlin.el")))
+       (found (cl-find-if #'file-exists-p candidates)))
+  (when found
+    (add-to-list 'load-path (file-name-directory found))))
 
 ;; Optionally use OPAM's generated Emacs setup if it exists.
 (let ((opam-user-setup "~/.emacs.d/opam-user-setup.el"))
@@ -358,7 +361,6 @@
             (when (and buffer-file-name
                        (string-match-p "\\.mli?\\'" buffer-file-name))
               (merlin-mode 1))))
-
 
 ;; Only relevant if you still use auto-complete rather than company-mode.
 (setq merlin-ac-setup 'easy)
