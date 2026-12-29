@@ -319,6 +319,11 @@
 ;; or
 ;; (setq merlin-locate-preference 'mli) ; prefer interface
 
+;; Import PATH and OPAM/Nix environment variables when launched from GUI
+(when (fboundp 'exec-path-from-shell-initialize)
+  (exec-path-from-shell-copy-envs '("PATH" "MANPATH" "MERLIN_PATH" "OPAMROOT" "OPAMSWITCH"))
+  (exec-path-from-shell-initialize))
+
 ;; Merlin: support either a Nix-provided Merlin or the active OPAM switch.
 (let ((merlin-path (getenv "MERLIN_PATH")))
   (cond
@@ -347,8 +352,13 @@
     (require 'opam-user-setup opam-user-setup)))
 
 (autoload 'merlin-mode "merlin" nil t)
-(add-hook 'tuareg-mode-hook #'merlin-mode)
 (add-hook 'caml-mode-hook #'merlin-mode)
+(add-hook 'tuareg-mode-hook
+          (lambda ()
+            (when (and buffer-file-name
+                       (string-match-p "\\.mli?\\'" buffer-file-name))
+              (merlin-mode 1))))
+
 
 ;; Only relevant if you still use auto-complete rather than company-mode.
 (setq merlin-ac-setup 'easy)
